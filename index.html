@@ -165,6 +165,14 @@
           },
           {
             "@type": "Question",
+            "name": "Et la batterie d’un portable d’occasion ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Elle a déjà servi. Quand la batterie le permet, la fenêtre Énergie dit ce qu’il lui reste de sa capacité d’origine. Si votre portable le permet, on peut aussi arrêter la charge avant 100 % pour l’user moins vite."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Ça marche sur un Mac ou une tablette ?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -187,7 +195,7 @@ a { color: #1c1814; text-decoration: none; }
 a:hover { color: #c15a34; }
 input, select, textarea, button { font: inherit; }
 .menu-shot {
-  position: absolute; left: 14px; bottom: 76px; height: min(72%, 520px); width: auto; max-width: 42%;
+  position: absolute; left: 14px; bottom: 76px; width: auto; height: auto; max-height: min(72%, 520px); max-width: 42%;
   display: block; background: transparent;
   transition: opacity .3s cubic-bezier(.22,1,.36,1), transform .3s cubic-bezier(.22,1,.36,1);
 }
@@ -202,7 +210,8 @@ input, select, textarea, button { font: inherit; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 @media (max-width: 720px) {
-  .menu-shot { max-width: 58%; height: min(68%, 420px); }
+  .menu-shot { max-width: 58%; max-height: min(68%, 420px); }
+  .grand-ecran { display: none !important; }
 }
   </style>
 </head>
@@ -222,6 +231,7 @@ input, select, textarea, button { font: inherit; }
         <a href="#logiciels" style="color: #6b6357;" data-hover="color:#c15a34">Logiciels</a>
         <a href="#compatibilite" style="color: #6b6357;" data-hover="color:#c15a34">Compatibilité</a>
         <a href="#accessibilite" style="color: #6b6357;" data-hover="color:#c15a34">Accessibilité</a>
+        <a href="#batterie" style="color: #6b6357;" data-hover="color:#c15a34">Batterie</a>
         <a href="#comparaison" style="color: #6b6357;" data-hover="color:#c15a34">Comparaison</a>
         <a href="#technique" style="color: #6b6357;" data-hover="color:#c15a34">Technique</a>
         <a href="#questions" style="color: #6b6357;" data-hover="color:#c15a34">Questions</a>
@@ -247,7 +257,7 @@ input, select, textarea, button { font: inherit; }
           Un ordinateur d’occasion.<br>Un système <em style="font-style: italic; font-weight: 450; color: #c15a34;">neuf.</em>
         </h1>
         <p style="margin: 26px 0 0; max-width: 30em; color: #6b6357; font-size: 20px; line-height: 1.5; animation: monter .9s .16s cubic-bezier(.22,1,.36,1) both;">
-          Rabaska OS remplace Windows sur les PC reconditionnés par MR&nbsp;Services. Léger, en français, déjà installé. Vous allumez, vous répondez à quatre questions, vous êtes sur votre bureau.
+          Rabaska OS remplace Windows sur les PC reconditionnés par MR&nbsp;Services. Léger, en français, déjà installé. Vous allumez, vous répondez à six questions, vous êtes sur votre bureau.
         </p>
         <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; animation: monter .9s .24s cubic-bezier(.22,1,.36,1) both;">
           <a href="#visite" style="background: #c15a34; color: #fff; font-size: 16px; font-weight: 600; padding: 15px 26px; border-radius: 999px; transition: background .2s, transform .2s;" data-hover="background:#ac4c2b; color:#fff; transform:translateY(-2px)">Visite guidée du bureau</a>
@@ -281,7 +291,7 @@ input, select, textarea, button { font: inherit; }
         <div style="padding: 9px; background: linear-gradient(180deg, #d4cbbd 0%, #c9bfb0 100%); border-radius: 22px; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 36px 72px rgba(28,23,16,.16);">
           <div id="bureau" style="position: relative; background: radial-gradient(ellipse 75% 45% at 50% 0%, #f3ece1 0%, #e9e2d4 68%); border-radius: 14px; overflow: hidden; height: min(620px, 58vw); min-height: 430px;">
             <div style="position: absolute; right: 24px; bottom: 76px; font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: clamp(44px, 6vw, 78px); color: #221d17; opacity: .07;">Rabaska</div>
-            <img src="captures/menu.png" alt="Menu Démarrer de Rabaska OS" id="menu" class="menu-shot" width="420" height="560">
+            <img src="captures/menu.png" alt="Menu Démarrer de Rabaska OS" id="menu" class="menu-shot" width="507" height="576">
             <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 60px; background: #fbf8f2; border-top: 1px solid rgba(28,23,16,.12); display: flex; align-items: center; padding: 0 10px; gap: 6px;">
               <button type="button" id="demarrer" title="Démarrer" aria-expanded="true" aria-controls="menu" style="position: relative; overflow: hidden; width: 40px; height: 40px; border-radius: 10px; border: none; background: none; padding: 0; cursor: pointer; flex: none; transition: transform .22s cubic-bezier(.22,1,.36,1);" data-hover="transform:translateY(-3px) scale(1.06)">
                 <img src="barre/demarrer.svg" alt="" style="width: 40px; height: 40px; display: block;">
@@ -293,6 +303,7 @@ input, select, textarea, button { font: inherit; }
               <img src="barre/fichiers.svg" alt="Fichiers" style="width: 40px; height: 40px; display: block; flex: none;">
               <img src="barre/photos.svg" alt="Photos" style="width: 40px; height: 40px; display: block; flex: none;">
               <img src="barre/courriel.svg" alt="Courriel" style="width: 40px; height: 40px; display: block; flex: none;">
+              <img src="barre/logitheque.svg" class="grand-ecran" alt="Logithèque" style="width: 40px; height: 40px; display: block; flex: none;">
               <div style="flex: 1;"></div>
               <div style="display: flex; align-items: center; gap: 11px; padding-right: 2px;">
                 <img src="barre/theme.svg" alt="Clair ou sombre" style="width: 22px; height: 22px; display: block;">
@@ -305,7 +316,7 @@ input, select, textarea, button { font: inherit; }
             </div>
           </div>
         </div>
-        <p style="margin: 14px 2px 0; font-size: 13px; color: #6b6357;">Capture réelle du bureau. Cliquez le bouton&nbsp;R&nbsp;: le menu s’ouvre et se ferme, comme sur la machine.</p>
+        <p style="margin: 14px 2px 0; font-size: 13px; color: #6b6357;">Le menu est une capture de la machine. Cliquez le bouton&nbsp;R&nbsp;: il s’ouvre et se ferme, comme en vrai.</p>
     </div>
   </section>
 
@@ -332,7 +343,7 @@ input, select, textarea, button { font: inherit; }
   <section id="visite" style="width: min(1240px, calc(100% - 48px)); margin: 104px auto 0; scroll-margin-top: 88px;">
     <p style="margin: 0 0 14px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #c15a34;">Visite guidée</p>
     <h2 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: clamp(32px, 4vw, 50px); letter-spacing: -0.038em; line-height: 1.06; max-width: 20em;">Du premier allumage au premier clic</h2>
-    <p style="margin: 18px 0 40px; color: #6b6357; font-size: 19px; line-height: 1.55; max-width: 34em;">Quatre écrans, dans l’ordre où vous les verrez. Ce sont des captures de la machine, pas des dessins.</p>
+    <p style="margin: 18px 0 40px; color: #6b6357; font-size: 19px; line-height: 1.55; max-width: 34em;">Cinq étapes, dans l’ordre où vous les verrez. Les images sont des captures du système, pas des dessins.</p>
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: start;">
       <div style="display: flex; flex-direction: column; gap: 6px; position: sticky; top: 92px;">
@@ -340,14 +351,14 @@ input, select, textarea, button { font: inherit; }
           <span style="font-size: 12px; font-weight: 700; letter-spacing: .14em; color: #c15a34; padding-top: 4px;">01</span>
           <span>
             <b style="display: block; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 22px; letter-spacing: -0.03em; color: #1c1814;">Le premier allumage</b>
-            <span style="font-size: 15px; color: #6b6357;">Quatre questions, puis c’est fini.</span>
+            <span style="font-size: 15px; color: #6b6357;">Six questions, puis c’est fini.</span>
           </span>
         </button>
         <button type="button" class="visite-onglet" data-etape="2" aria-pressed="false" style="display:flex; gap:16px; width:100%; text-align:left; border:none; cursor:pointer; padding:18px 20px; border-radius:14px; transition:background .25s, color .25s; background:transparent;">
           <span style="font-size: 12px; font-weight: 700; letter-spacing: .14em; color: #c15a34; padding-top: 4px;">02</span>
           <span>
             <b style="display: block; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 22px; letter-spacing: -0.03em; color: #1c1814;">Le menu</b>
-            <span style="font-size: 15px; color: #6b6357;">Un bouton, une recherche, quatre familles.</span>
+            <span style="font-size: 15px; color: #6b6357;">Un bouton, une recherche, quatre lignes.</span>
           </span>
         </button>
         <button type="button" class="visite-onglet" data-etape="3" aria-pressed="false" style="display:flex; gap:16px; width:100%; text-align:left; border:none; cursor:pointer; padding:18px 20px; border-radius:14px; transition:background .25s, color .25s; background:transparent;">
@@ -360,6 +371,13 @@ input, select, textarea, button { font: inherit; }
         <button type="button" class="visite-onglet" data-etape="4" aria-pressed="false" style="display:flex; gap:16px; width:100%; text-align:left; border:none; cursor:pointer; padding:18px 20px; border-radius:14px; transition:background .25s, color .25s; background:transparent;">
           <span style="font-size: 12px; font-weight: 700; letter-spacing: .14em; color: #c15a34; padding-top: 4px;">04</span>
           <span>
+            <b style="display: block; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 22px; letter-spacing: -0.03em; color: #1c1814;">Les paramètres</b>
+            <span style="font-size: 15px; color: #6b6357;">Huit catégories, une recherche.</span>
+          </span>
+        </button>
+        <button type="button" class="visite-onglet" data-etape="5" aria-pressed="false" style="display:flex; gap:16px; width:100%; text-align:left; border:none; cursor:pointer; padding:18px 20px; border-radius:14px; transition:background .25s, color .25s; background:transparent;">
+          <span style="font-size: 12px; font-weight: 700; letter-spacing: .14em; color: #c15a34; padding-top: 4px;">05</span>
+          <span>
             <b style="display: block; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 22px; letter-spacing: -0.03em; color: #1c1814;">Les mises à jour</b>
             <span style="font-size: 15px; color: #6b6357;">Une fenêtre, un bouton.</span>
           </span>
@@ -369,12 +387,12 @@ input, select, textarea, button { font: inherit; }
       <div>
         <div class="visite-panneau" data-etape="1" style="display: block;">
           <div style="background: linear-gradient(180deg, #ded6c7 0%, #d8cfc0 100%); border: 1px solid rgba(28,23,16,.1); border-radius: 20px; padding: 22px; display: grid; place-items: center; min-height: 380px;">
-            <img src="captures/assistant.png" alt="Premier allumage : choisissez votre style, clair ou sombre" width="2048" height="1440" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; max-height: 460px; object-fit: contain; border-radius: 10px;">
+            <img src="captures/assistant.png" alt="Premier allumage : choisissez votre style, clair ou sombre" width="1026" height="708" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; max-height: 460px; object-fit: contain; border-radius: 10px;">
           </div>
           <h3 style="margin: 26px 0 10px; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 28px; letter-spacing: -0.03em;">« Choisissez votre style »</h3>
-          <p style="margin: 0 0 18px; color: #6b6357; font-size: 17px; line-height: 1.6; max-width: 40em;">Au tout premier démarrage, l’ordinateur pose quatre questions&nbsp;: le style (clair ou sombre), la taille du texte, les couleurs, le rythme. Chaque écran rappelle qu’on pourra changer plus tard. À la fin&nbsp;: «&nbsp;Tout est prêt&nbsp;», puis un bouton «&nbsp;Ouvrir mon bureau&nbsp;».</p>
+          <p style="margin: 0 0 18px; color: #6b6357; font-size: 17px; line-height: 1.6; max-width: 40em;">Au tout premier démarrage, l’ordinateur propose de lire l’écran à voix haute, puis pose six questions&nbsp;: la langue, la taille du texte, le style (clair ou sombre), les couleurs, les sons et clignotements, le double-clic. Tout se change plus tard. À la fin&nbsp;: «&nbsp;Tout est prêt&nbsp;», puis un bouton «&nbsp;Ouvrir mon bureau&nbsp;».</p>
           <ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 16px; color: #1c1814;">
-            <li style="display: flex; gap: 10px;"><span style="color: #c15a34;">—</span> Pas de compte à créer, pas de mot de passe à inventer.</li>
+            <li style="display: flex; gap: 10px;"><span style="color: #c15a34;">—</span> Pas de compte en ligne à créer. Le mot de passe inscrit sur la facture est provisoire&nbsp;: on vous invite à choisir le vôtre.</li>
             <li style="display: flex; gap: 10px;"><span style="color: #c15a34;">—</span> Pas d’étiquette médicale&nbsp;: on parle de confort, pas de diagnostic.</li>
             <li style="display: flex; gap: 10px;"><span style="color: #c15a34;">—</span> Les mêmes réglages se retrouvent ensuite dans «&nbsp;Affichage et confort&nbsp;».</li>
           </ul>
@@ -382,10 +400,10 @@ input, select, textarea, button { font: inherit; }
 
         <div class="visite-panneau" data-etape="2" style="display: none;">
           <div style="background: linear-gradient(180deg, #ded6c7 0%, #d8cfc0 100%); border: 1px solid rgba(28,23,16,.1); border-radius: 20px; padding: 22px; display: grid; place-items: center; min-height: 380px;">
-            <img src="captures/menu.png" alt="Menu Démarrer : bonjour, recherche, quatre familles" width="840" height="1120" loading="lazy" decoding="async" style="display: block; max-height: 460px; width: auto; height: auto; max-width: 100%; object-fit: contain; border-radius: 10px;">
+            <img src="captures/menu.png" alt="Menu Rabaska : bonjour, recherche, Applications, Paramètres, Outils système, Fichiers" width="507" height="576" loading="lazy" decoding="async" style="display: block; max-height: 460px; width: auto; height: auto; max-width: 100%; object-fit: contain; border-radius: 10px;">
           </div>
           <h3 style="margin: 26px 0 10px; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 28px; letter-spacing: -0.03em;">Le bouton R, en bas à gauche</h3>
-          <p style="margin: 0 0 18px; color: #6b6357; font-size: 17px; line-height: 1.6; max-width: 40em;">Un clic ouvre le menu. En haut, un bonjour avec le prénom. Dessous, une recherche&nbsp;: on tape le début d’un nom, le programme apparaît. Sans chercher, tout est rangé en quatre familles&nbsp;: Applications, Configuration, Outils système, Fichiers. En bas à droite&nbsp;: Éteindre.</p>
+          <p style="margin: 0 0 18px; color: #6b6357; font-size: 17px; line-height: 1.6; max-width: 40em;">Un clic ouvre le menu. En haut, un bonjour avec le prénom. Dessous, une recherche&nbsp;: on tape le début d’un nom, le programme apparaît. Sans chercher, tout est rangé en quatre lignes&nbsp;: Applications, Paramètres, Outils système, Fichiers. En bas à droite&nbsp;: Éteindre.</p>
           <ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 16px; color: #1c1814;">
             <li style="display: flex; gap: 10px;"><span style="color: #c15a34;">—</span> Lignes hautes de 44&nbsp;px au minimum&nbsp;: on clique sans viser.</li>
             <li style="display: flex; gap: 10px;"><span style="color: #c15a34;">—</span> Dans Applications&nbsp;: Internet, courriel, photos, musique et vidéos, documents, jeux, utilitaires.</li>
@@ -395,10 +413,10 @@ input, select, textarea, button { font: inherit; }
 
         <div class="visite-panneau" data-etape="3" style="display: none;">
           <div style="background: linear-gradient(180deg, #ded6c7 0%, #d8cfc0 100%); border: 1px solid rgba(28,23,16,.1); border-radius: 20px; padding: 22px; display: grid; place-items: center; min-height: 380px;">
-            <img src="captures/bureau.png" alt="Le bureau de Rabaska OS avec le menu ouvert" width="1280" height="800" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; max-height: 460px; object-fit: contain; border-radius: 10px;">
+            <img src="captures/bureau.png" alt="Le bureau de Rabaska OS avec le menu ouvert" width="1366" height="768" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; max-height: 460px; object-fit: contain; border-radius: 10px;">
           </div>
           <h3 style="margin: 26px 0 10px; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 28px; letter-spacing: -0.03em;">Une barre, et c’est tout</h3>
-          <p style="margin: 0 0 18px; color: #6b6357; font-size: 17px; line-height: 1.6; max-width: 40em;">À côté du R, les cinq raccourcis du quotidien&nbsp;: l’assistant, Internet, les fichiers, les photos, le courriel. À droite&nbsp;: clair ou sombre, la langue, le Wi-Fi, le son, la batterie, l’heure. Rien d’autre. Le reste vit dans le menu.</p>
+          <p style="margin: 0 0 18px; color: #6b6357; font-size: 17px; line-height: 1.6; max-width: 40em;">À côté du R, les raccourcis du quotidien&nbsp;: l’assistant, Internet, les fichiers, les photos, le courriel, la logithèque. À droite&nbsp;: clair ou sombre, la batterie, le Wi-Fi, le son, l’heure. Le reste vit dans le menu.</p>
           <ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 16px; color: #1c1814;">
             <li style="display: flex; gap: 10px;"><span style="color: #c15a34;">—</span> Aucune ombre, aucun flou&nbsp;: la machine travaille pour vous, pas pour le décor.</li>
             <li style="display: flex; gap: 10px;"><span style="color: #c15a34;">—</span> Fenêtres plates, coins arrondis en haut (compositeur labwc, Wayland).</li>
@@ -407,6 +425,19 @@ input, select, textarea, button { font: inherit; }
         </div>
 
         <div class="visite-panneau" data-etape="4" style="display: none;">
+          <div style="background: linear-gradient(180deg, #ded6c7 0%, #d8cfc0 100%); border: 1px solid rgba(28,23,16,.1); border-radius: 20px; padding: 22px; display: grid; place-items: center; min-height: 380px;">
+            <img src="captures/parametres.png" alt="Panneau Paramètres, catégorie Système : écran, son, alimentation, informations, signaler un problème" width="881" height="667" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; max-height: 460px; object-fit: contain; border-radius: 10px;">
+          </div>
+          <h3 style="margin: 26px 0 10px; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 28px; letter-spacing: -0.03em;">Tous les réglages au même endroit</h3>
+          <p style="margin: 0 0 18px; color: #6b6357; font-size: 17px; line-height: 1.6; max-width: 40em;">Dans le menu, «&nbsp;Paramètres&nbsp;» ouvre un seul panneau. Huit catégories&nbsp;: Système, Apparence, Confort et accessibilité, Réseau et Internet, Périphériques, Applications, Heure et langue, Mises à jour. Une recherche trouve un réglage par son nom.</p>
+          <ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 16px; color: #1c1814;">
+            <li style="display: flex; gap: 10px;"><span style="color: #c15a34;">—</span> La page «&nbsp;Tous les réglages&nbsp;» les montre d’un coup, avec leur valeur actuelle quand elle est connue.</li>
+            <li style="display: flex; gap: 10px;"><span style="color: #c15a34;">—</span> Fond d’écran, alimentation, applications par défaut, taille et couleurs&nbsp;: ça se choisit dans le panneau même.</li>
+            <li style="display: flex; gap: 10px;"><span style="color: #c15a34;">—</span> Certains réglages avancés ouvrent encore l’outil d’origine de Lubuntu.</li>
+          </ul>
+        </div>
+
+        <div class="visite-panneau" data-etape="5" style="display: none;">
           <div style="background: linear-gradient(180deg, #ded6c7 0%, #d8cfc0 100%); border: 1px solid rgba(28,23,16,.1); border-radius: 20px; padding: 28px; display: grid; gap: 14px; align-content: center; min-height: 380px;">
             <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #c15a34;">Mises à jour</p>
             <div style="background: #fdfbf6; border-radius: 12px; padding: 16px 18px; border: 1px solid rgba(28,23,16,.1);"><b style="display:block;font-size:16px;margin-bottom:3px;">Sécurité</b><span style="color:#6b6357;font-size:15px;">À installer sans attendre.</span></div>
@@ -492,7 +523,7 @@ input, select, textarea, button { font: inherit; }
         <span style="display: grid; place-items: center; width: 42px; height: 42px; border-radius: 11px; background: #6b6459; color: #fff; font-family: 'Newsreader', Georgia, serif; font-size: 20px; flex: none;">R</span>
         <div>
           <b style="display: block; font-size: 17px; margin-bottom: 4px;">Affichage et confort</b>
-          <span style="color: #6b6357; font-size: 15.5px; line-height: 1.5;">Style, taille du texte, couleurs, rythme&nbsp;: les quatre questions du premier jour, à revoir quand vous voulez.</span>
+          <span style="color: #6b6357; font-size: 15.5px; line-height: 1.5;">Langue, taille du texte, style, couleurs, sons, double-clic&nbsp;: les six questions du premier jour, à revoir quand vous voulez.</span>
         </div>
       </div>
     </div>
@@ -575,13 +606,39 @@ input, select, textarea, button { font: inherit; }
 
   <section id="accessibilite" style="width: min(1240px, calc(100% - 48px)); margin: 104px auto 0; scroll-margin-top: 88px;">
     <p style="margin: 0 0 14px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #c15a34;">Confort et accessibilité</p>
-    <h2 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: clamp(32px, 4vw, 50px); letter-spacing: -0.038em; line-height: 1.06; max-width: 20em;">Quatre questions, et l’écran s’adapte à vous</h2>
-    <p style="margin: 18px 0 40px; color: #6b6357; font-size: 19px; line-height: 1.55; max-width: 38em;">On parle de confort, jamais de diagnostic. Aucune étiquette. Et tout se change plus tard, dans «&nbsp;Affichage et confort&nbsp;».</p>
+    <h2 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: clamp(32px, 4vw, 50px); letter-spacing: -0.038em; line-height: 1.06; max-width: 20em;">Six questions, et l’écran s’adapte à vous</h2>
+    <p style="margin: 18px 0 40px; color: #6b6357; font-size: 19px; line-height: 1.55; max-width: 38em;">La première est la langue, français ou anglais. Les autres parlent de confort, jamais de diagnostic. Tout se change plus tard, dans «&nbsp;Affichage et confort&nbsp;».</p>
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
       <div style="background: #fdfbf6; border: 1px solid rgba(28,23,16,.1); border-radius: 18px; padding: 26px;">
         <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 18px;">
-          <span style="font-size: 12px; font-weight: 700; letter-spacing: .14em; color: #c15a34;">01</span>
+          <span style="font-size: 12px; font-weight: 700; letter-spacing: .14em; color: #c15a34;">02</span>
+          <h3 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 26px; letter-spacing: -0.03em;">La taille du texte</h3>
+        </div>
+        <div style="display: grid; gap: 10px;">
+          <div style="display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: rgba(28,23,16,.04); border-radius: 10px;">
+            <span style="font-size: 12px; font-weight: 700; color: #736a5b; width: 78px; flex: none;">NORMAL</span>
+            <span style="font-size: 15px;">Rechercher une application</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: rgba(28,23,16,.04); border-radius: 10px;">
+            <span style="font-size: 12px; font-weight: 700; color: #736a5b; width: 78px; flex: none;">GRAND</span>
+            <span style="font-size: 17px;">Rechercher une application</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: rgba(28,23,16,.04); border-radius: 10px;">
+            <span style="font-size: 12px; font-weight: 700; color: #736a5b; width: 78px; flex: none;">TRÈS GRAND</span>
+            <span style="font-size: 19px;">Rechercher une application</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: rgba(28,23,16,.04); border-radius: 10px;">
+            <span style="font-size: 12px; font-weight: 700; color: #736a5b; width: 78px; flex: none;">LE PLUS GRAND</span>
+            <span style="font-size: 21px;">Rechercher une application</span>
+          </div>
+        </div>
+        <p style="margin: 16px 0 0; color: #6b6357; font-size: 15.5px; line-height: 1.55;">Tout grossit ensemble&nbsp;: le menu, les fenêtres, les messages. Pas juste un zoom sur une partie de l’écran.</p>
+      </div>
+
+      <div style="background: #fdfbf6; border: 1px solid rgba(28,23,16,.1); border-radius: 18px; padding: 26px;">
+        <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 18px;">
+          <span style="font-size: 12px; font-weight: 700; letter-spacing: .14em; color: #c15a34;">03</span>
           <h3 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 26px; letter-spacing: -0.03em;">Le style</h3>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
@@ -613,29 +670,7 @@ input, select, textarea, button { font: inherit; }
 
       <div style="background: #fdfbf6; border: 1px solid rgba(28,23,16,.1); border-radius: 18px; padding: 26px;">
         <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 18px;">
-          <span style="font-size: 12px; font-weight: 700; letter-spacing: .14em; color: #c15a34;">02</span>
-          <h3 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 26px; letter-spacing: -0.03em;">La taille du texte</h3>
-        </div>
-        <div style="display: grid; gap: 10px;">
-          <div style="display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: rgba(28,23,16,.04); border-radius: 10px;">
-            <span style="font-size: 12px; font-weight: 700; color: #736a5b; width: 78px; flex: none;">NORMAL</span>
-            <span style="font-size: 15px;">Rechercher une application</span>
-          </div>
-          <div style="display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: rgba(28,23,16,.04); border-radius: 10px;">
-            <span style="font-size: 12px; font-weight: 700; color: #736a5b; width: 78px; flex: none;">GRAND</span>
-            <span style="font-size: 17px;">Rechercher une application</span>
-          </div>
-          <div style="display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: rgba(28,23,16,.04); border-radius: 10px;">
-            <span style="font-size: 12px; font-weight: 700; color: #736a5b; width: 78px; flex: none;">TRÈS GRAND</span>
-            <span style="font-size: 19px;">Rechercher une application</span>
-          </div>
-        </div>
-        <p style="margin: 16px 0 0; color: #6b6357; font-size: 15.5px; line-height: 1.55;">Tout grossit ensemble&nbsp;: le menu, les fenêtres, les messages. Pas juste un zoom sur une partie de l’écran.</p>
-      </div>
-
-      <div style="background: #fdfbf6; border: 1px solid rgba(28,23,16,.1); border-radius: 18px; padding: 26px;">
-        <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 18px;">
-          <span style="font-size: 12px; font-weight: 700; letter-spacing: .14em; color: #c15a34;">03</span>
+          <span style="font-size: 12px; font-weight: 700; letter-spacing: .14em; color: #c15a34;">04</span>
           <h3 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 26px; letter-spacing: -0.03em;">Les couleurs</h3>
         </div>
         <div style="display: grid; gap: 10px;">
@@ -666,21 +701,56 @@ input, select, textarea, button { font: inherit; }
 
       <div style="background: #fdfbf6; border: 1px solid rgba(28,23,16,.1); border-radius: 18px; padding: 26px;">
         <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 18px;">
-          <span style="font-size: 12px; font-weight: 700; letter-spacing: .14em; color: #c15a34;">04</span>
-          <h3 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 26px; letter-spacing: -0.03em;">Le rythme</h3>
+          <span style="font-size: 12px; font-weight: 700; letter-spacing: .14em; color: #c15a34;">05–06</span>
+          <h3 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 26px; letter-spacing: -0.03em;">Les sons et le double-clic</h3>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;">
           <span style="border: 1px solid rgba(28,23,16,.16); border-radius: 999px; padding: 9px 16px; font-size: 15px; font-weight: 600;">Comme d’habitude</span>
-          <span style="border: 1px solid rgba(28,23,16,.16); border-radius: 999px; padding: 9px 16px; font-size: 15px; font-weight: 600;">Plus calme</span>
-          <span style="border: 1px solid rgba(28,23,16,.16); border-radius: 999px; padding: 9px 16px; font-size: 15px; font-weight: 600;">Plus simple</span>
+          <span style="border: 1px solid rgba(28,23,16,.16); border-radius: 999px; padding: 9px 16px; font-size: 15px; font-weight: 600;">Sans son ni clignotement</span>
+          <span style="border: 1px solid rgba(28,23,16,.16); border-radius: 999px; padding: 9px 16px; font-size: 15px; font-weight: 600;">Plus de temps pour cliquer</span>
         </div>
-        <p style="margin: 0; color: #6b6357; font-size: 15.5px; line-height: 1.55;">Certaines personnes se fatiguent vite&nbsp;: moins d’animations, moins de choses à l’écran, des textes plus aérés. C’est une question de confort, pas une étiquette.</p>
+        <p style="margin: 0; color: #6b6357; font-size: 15.5px; line-height: 1.55;">Deux questions. On peut couper les sons et les clignotements, et se laisser plus de temps entre les deux clics. Un interrupteur aère aussi les textes, dans les Paramètres.</p>
       </div>
     </div>
 
     <p style="margin: 20px 0 0; padding: 20px 22px; background: rgba(28,23,16,.045); border-radius: 14px; color: #1c1814; font-size: 15.5px; line-height: 1.6;">
-      Lire l’écran à voix haute (Orca) et le clavier à l’écran restent <b>à la demande</b>&nbsp;— jamais imposés le premier jour. Sur un portable convertible 360°, le clavier à l’écran s’ouvre tout seul quand l’écran est replié.
+      Lire l’écran à voix haute (Orca) est proposé dès le premier écran, et le clavier à l’écran se trouve dans les Paramètres. Les deux restent <b>à la demande</b>. Sur un portable convertible 360°, le clavier à l’écran s’ouvre tout seul quand l’écran est replié.
     </p>
+  </section>
+
+  <section id="batterie" style="width: min(1240px, calc(100% - 48px)); margin: 104px auto 0; scroll-margin-top: 88px;">
+    <p style="margin: 0 0 14px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #c15a34;">Batterie du portable</p>
+    <h2 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: clamp(32px, 4vw, 50px); letter-spacing: -0.038em; line-height: 1.06; max-width: 20em;">Une batterie d’occasion, ça se ménage</h2>
+    <p style="margin: 18px 0 40px; color: #6b6357; font-size: 19px; line-height: 1.55; max-width: 38em;">Un clic sur la jauge de la barre ouvre la fenêtre Énergie. Elle pose une question simple&nbsp;: comment utilisez-vous votre portable&nbsp;?</p>
+
+    <div style="background: linear-gradient(180deg, #ded6c7 0%, #d8cfc0 100%); border: 1px solid rgba(28,23,16,.1); border-radius: 20px; padding: 22px; display: grid; place-items: center;">
+      <img src="captures/energie.png" alt="Fenêtre Énergie : batterie à 80 %, choix Charge de nuit, prête pour 7 h" width="690" height="386" loading="lazy" decoding="async" style="display: block; width: auto; max-width: 100%; height: auto; border-radius: 10px;">
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; margin-top: 20px;">
+      <div style="background: #fdfbf6; border: 1px solid rgba(28,23,16,.1); border-radius: 18px; padding: 24px;">
+        <h3 style="margin: 0 0 8px; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 24px; letter-spacing: -0.03em;">Autonomie maximale</h3>
+        <p style="margin: 0; color: #6b6357; font-size: 15.5px; line-height: 1.55;">La batterie se charge jusqu’à 100&nbsp;%. C’est le réglage de départ.</p>
+      </div>
+      <div style="background: #fdfbf6; border: 1px solid rgba(28,23,16,.1); border-radius: 18px; padding: 24px;">
+        <h3 style="margin: 0 0 8px; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 24px; letter-spacing: -0.03em;">Souvent branché</h3>
+        <p style="margin: 0; color: #6b6357; font-size: 15.5px; line-height: 1.55;">La charge s’arrête vers 80&nbsp;%, pour que la batterie s’use moins vite. Avant un déplacement, «&nbsp;100&nbsp;% cette fois&nbsp;» la remplit, puis la limite revient.</p>
+      </div>
+      <div style="background: #fdfbf6; border: 1px solid rgba(28,23,16,.1); border-radius: 18px; padding: 24px;">
+        <h3 style="margin: 0 0 8px; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 24px; letter-spacing: -0.03em;">Charge de nuit</h3>
+        <p style="margin: 0; color: #6b6357; font-size: 15.5px; line-height: 1.55;">Branchez l’ordinateur et mettez-le en veille, sans l’éteindre. Il reste vers 80&nbsp;% la nuit et finit sa charge pour l’heure du réveil que vous choisissez.</p>
+      </div>
+    </div>
+
+    <p style="margin: 20px 0 0; padding: 20px 22px; background: rgba(28,23,16,.045); border-radius: 14px; color: #1c1814; font-size: 15.5px; line-height: 1.6;">Les deux derniers choix sont offerts <b>si votre portable le permet</b>. C’est le fabricant qui en décide, et beaucoup de modèles n’ont pas cette fonction. Dans ce cas, la fenêtre le dit au lieu de montrer un bouton sans effet. Un modèle vous intéresse&nbsp;? Posez-nous la question avant l’achat.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1px; margin-top: 40px; background: rgba(28,23,16,.1); border: 1px solid rgba(28,23,16,.1); border-radius: 16px; overflow: hidden;">
+      <div style="background: #e9e2d4; padding: 22px;"><b style="display: block; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 26px; letter-spacing: -0.02em; margin-bottom: 4px;">20&nbsp;%</b><span style="font-size: 14.5px; color: #6b6357;">Un avis conseille de brancher l’ordinateur&nbsp;: éviter de descendre trop bas ménage la batterie.</span></div>
+      <div style="background: #e9e2d4; padding: 22px;"><b style="display: block; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 26px; letter-spacing: -0.02em; margin-bottom: 4px;">10&nbsp;%</b><span style="font-size: 14.5px; color: #6b6357;">Un deuxième avis&nbsp;: enregistrez votre travail et branchez.</span></div>
+      <div style="background: #e9e2d4; padding: 22px;"><b style="display: block; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 26px; letter-spacing: -0.02em; margin-bottom: 4px;">5&nbsp;%</b><span style="font-size: 14.5px; color: #6b6357;">L’ordinateur s’éteint proprement, au lieu de couper d’un coup.</span></div>
+      <div style="background: #e9e2d4; padding: 22px;"><b style="display: block; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 26px; letter-spacing: -0.02em; margin-bottom: 4px;">État de santé</b><span style="font-size: 14.5px; color: #6b6357;">En mots&nbsp;: bon état, usée ou à remplacer, quand la batterie donne cette information.</span></div>
+    </div>
+    <p style="margin: 20px 0 0; color: #6b6357; font-size: 15.5px; line-height: 1.6; max-width: 60em;">Un avis paraît aussi si le pourcentage chute d’un coup, si la batterie se vide alors que l’ordinateur est branché, ou si elle n’est plus détectée. La même fenêtre règle ce qui se passe quand vous fermez l’écran et la mise en veille.</p>
   </section>
 
   <section id="maj" style="margin: 104px 0 0; background: #141210; color: #f2ede2; padding: 88px 0; scroll-margin-top: 68px;">
@@ -704,7 +774,7 @@ input, select, textarea, button { font: inherit; }
               <span style="color: #a89f8d; font-size: 15px;">Nouvelles versions de vos programmes.</span>
             </div>
           </div>
-          <p style="margin: 22px 0 0; color: #a89f8d; font-size: 15.5px; line-height: 1.6;">Le socle Linux continue de recevoir les correctifs de la famille Ubuntu. Sans le canal de MR Services, la couche Rabaska n’évolue plus. Le notificateur d’origine de Lubuntu est encore présent&nbsp;: vous pouvez voir deux invitations pour un temps.</p>
+          <p style="margin: 22px 0 0; color: #a89f8d; font-size: 15.5px; line-height: 1.6;">Le socle Linux continue de recevoir les correctifs de la famille Ubuntu. Sans le canal de MR Services, la couche Rabaska n’évolue plus. Si une autre installation est déjà en cours, la fenêtre le dit et attend son tour.</p>
         </div>
       </div>
 
@@ -720,6 +790,10 @@ input, select, textarea, button { font: inherit; }
         <div>
           <h3 style="margin: 0 0 8px; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 24px; letter-spacing: -0.03em;">Secure Boot conservé</h3>
           <p style="margin: 0; color: #a89f8d; font-size: 15.5px; line-height: 1.6;">Le chargeur d’amorçage signé n’est pas retouché. La machine démarre comme le constructeur l’a prévu.</p>
+        </div>
+        <div>
+          <h3 style="margin: 0 0 8px; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 24px; letter-spacing: -0.03em;">Signaler un problème</h3>
+          <p style="margin: 0; color: #a89f8d; font-size: 15.5px; line-height: 1.6;">Un outil prépare les journaux techniques et masque sur l’ordinateur ce qui vous désigne. Vous voyez ce qui part, rien ne part sans votre clic, et tout est effacé après 90&nbsp;jours. <a href="confidentialite.html" style="color: #f2ede2; box-shadow: inset 0 -1px 0 #c15a34;">Le détail dans la politique de confidentialité.</a></p>
         </div>
       </div>
     </div>
@@ -787,7 +861,7 @@ input, select, textarea, button { font: inherit; }
       </div>
       <div style="background: #fdfbf6; border: 1px solid rgba(28,23,16,.1); border-radius: 16px; padding: 24px;">
         <b style="display: block; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #c15a34; margin-bottom: 10px;">Couche Rabaska</b>
-        <p style="margin: 0; color: #1c1814; font-size: 16px; line-height: 1.55;">Thème crème et terracotta, polices Hanken Grotesk et Newsreader. Menu Démarrer (recherche, quatre familles, Éteindre), assistant du premier jour, fenêtre de mises à jour en français, barre LXQt épinglée.</p>
+        <p style="margin: 0; color: #1c1814; font-size: 16px; line-height: 1.55;">Thème crème et terracotta, polices Hanken Grotesk et Newsreader. Menu Démarrer, assistant du premier jour, panneau Paramètres, jauge de batterie et fenêtre Énergie, icône Wi-Fi, fenêtre de mises à jour, outil de signalement. Des programmes légers, écrits en Rust.</p>
       </div>
       <div style="background: #fdfbf6; border: 1px solid rgba(28,23,16,.1); border-radius: 16px; padding: 24px;">
         <b style="display: block; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #c15a34; margin-bottom: 10px;">Matériel visé</b>
@@ -843,8 +917,8 @@ input, select, textarea, button { font: inherit; }
         <span style="color: #6b6357; font-size: 15.5px; line-height: 1.55;">Intel ou AMD. Pas de téléphone, pas de tablette ARM, pas de Mac Apple Silicon.</span>
       </div>
       <div style="background: #e9e2d4; border: 1px solid rgba(28,23,16,.14); border-radius: 18px; padding: 24px;">
-        <b style="display: block; font-size: 17px; margin-bottom: 6px;">Deux invitations possibles</b>
-        <span style="color: #6b6357; font-size: 15.5px; line-height: 1.55;">Le notificateur d’origine de Lubuntu est encore là&nbsp;: on peut voir deux avis de mise à jour, le temps qu’il parte.</span>
+        <b style="display: block; font-size: 17px; margin-bottom: 6px;">Ne voit pas une batterie gonflée</b>
+        <span style="color: #6b6357; font-size: 15.5px; line-height: 1.55;">Aucun avis ne détecte un gonflement. Si le boîtier se déforme ou si le pavé tactile se soulève, éteignez, débranchez et faites vérifier la batterie.</span>
       </div>
       <div style="background: #e9e2d4; border: 1px solid rgba(28,23,16,.14); border-radius: 18px; padding: 24px;">
         <b style="display: block; font-size: 17px; margin-bottom: 6px;">Sous X11, coins carrés</b>
@@ -855,7 +929,7 @@ input, select, textarea, button { font: inherit; }
 
   <section id="questions" style="width: min(1240px, calc(100% - 48px)); margin: 104px auto 0; scroll-margin-top: 88px;">
     <p style="margin: 0 0 14px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #c15a34;">Questions d’acheteur</p>
-    <h2 style="margin: 0 0 40px; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: clamp(32px, 4vw, 50px); letter-spacing: -0.038em; line-height: 1.06; max-width: 20em;">Les dix questions qu’on nous pose</h2>
+    <h2 style="margin: 0 0 40px; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: clamp(32px, 4vw, 50px); letter-spacing: -0.038em; line-height: 1.06; max-width: 20em;">Les questions qu’on nous pose</h2>
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 56px;">
       <div style="padding: 22px 0; border-top: 1px solid rgba(28,23,16,.14);">
@@ -893,6 +967,10 @@ input, select, textarea, button { font: inherit; }
       <div style="padding: 22px 0; border-top: 1px solid rgba(28,23,16,.14);">
         <b style="display: block; font-size: 18px; margin-bottom: 7px;">Et si la machine brise&nbsp;?</b>
         <span style="color: #6b6357; font-size: 16px; line-height: 1.6;">Les machines Rabaska sont garanties 3&nbsp;mois, en plus de la garantie légale prévue par la loi québécoise. Écrivez-nous&nbsp;: on regarde avec vous avant de parler de réparation.</span>
+      </div>
+      <div style="padding: 22px 0; border-top: 1px solid rgba(28,23,16,.14);">
+        <b style="display: block; font-size: 18px; margin-bottom: 7px;">Et la batterie d’un portable d’occasion&nbsp;?</b>
+        <span style="color: #6b6357; font-size: 16px; line-height: 1.6;">Elle a déjà servi. Quand la batterie le permet, la fenêtre Énergie dit ce qu’il lui reste de sa capacité d’origine. Si votre portable le permet, on peut aussi arrêter la charge avant 100&nbsp;% pour l’user moins vite.</span>
       </div>
       <div style="padding: 22px 0; border-top: 1px solid rgba(28,23,16,.14); border-bottom: 1px solid rgba(28,23,16,.14);">
         <b style="display: block; font-size: 18px; margin-bottom: 7px;">Ça marche sur un Mac ou une tablette&nbsp;?</b>
@@ -981,6 +1059,7 @@ input, select, textarea, button { font: inherit; }
           <a href="#accessibilite" style="color: #6b6357;">Accessibilité</a>
         </div>
         <div style="display: flex; flex-direction: column; gap: 9px;">
+          <a href="#batterie" style="color: #6b6357;">Batterie</a>
           <a href="#comparaison" style="color: #6b6357;">Comparaison</a>
           <a href="#technique" style="color: #6b6357;">Technique</a>
           <a href="#limites" style="color: #6b6357;">Limites</a>

@@ -9,7 +9,7 @@
 
 ## Pages
 
-- [Home (FR)](https://rabaskaos.com/) : desktop tour, accessibility at first boot, system, technical, benefits and limits
+- [Home (FR)](https://rabaskaos.com/) : desktop tour, accessibility at first boot, laptop battery, system, technical, benefits and limits
 - [Home (EN)](https://rabaskaos.com/en/) : English mirror of the home page
 - [Rights (FR)](https://rabaskaos.com/droits.html) : usage rights, Linux base licences, trademarks
 - [Rights (EN)](https://rabaskaos.com/en/rights.html) : English mirror of the rights page
@@ -25,6 +25,9 @@
 
 - Content in French (fr-CA) and English (en)
 - No public ISO, no installer to download
-- Accessibility: four questions at first power-on (style, size, colours, pace), reversible afterward
+- Accessibility: six questions at first power-on (language, text size, style, colours, sounds and blinking, double-click), reversible afterward
+- Settings: one panel, eight categories
+- Laptop battery: notices at 20% and 10%, clean shutdown at 5%; charge limit around 80% and overnight charging only on laptops whose manufacturer allows it
+- Problem reports: sent only on the user's click, logs anonymized on the computer first, erased after 90 days
 - Warranty: 3 months on Rabaska machines, on top of the legal warranty under Quebec's Consumer Protection Act
 - No cookies, no analytics, no third-party resources on rabaskaos.com
