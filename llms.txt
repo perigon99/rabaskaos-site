@@ -27,7 +27,7 @@
 - No public ISO, no installer to download
 - Accessibility: six questions at first power-on (language, text size, style, colours, sounds and blinking, double-click), reversible afterward
 - Settings: one panel, eight categories
-- Laptop battery: notices at 20% and 10%, clean shutdown at 5%; charge limit around 80% and overnight charging only on laptops whose manufacturer allows it
+- Laptop battery: notices at 20% and 10%, clean shutdown at 5%; charge limit around 80%, or 100% between two chosen times, only on laptops whose manufacturer allows it
 - Problem reports: sent only on the user's click, logs anonymized on the computer first, erased after 90 days
 - Warranty: 3 months on Rabaska machines, on top of the legal warranty under Quebec's Consumer Protection Act
 - No cookies, no analytics, no third-party resources on rabaskaos.com
